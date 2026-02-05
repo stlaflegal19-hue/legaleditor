@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Corporate Drafting Tool | Legal & Accounting</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <nav>
+        <div class="logo">Corporate Drafting Tool</div>
+        <div class="nav-actions">Legal &amp; Accounting</div>
+    </nav>
+
+    <section class="status-container" aria-hidden="false">
+        <div class="step completed">
+            <div class="circle">1</div>
+            <div>Choose Template</div>
+        </div>
+        <div class="step active">
+            <div class="circle">2</div>
+            <div>Input Details</div>
+        </div>
+        <div class="step">
+            <div class="circle">3</div>
+            <div>Review & Export</div>
+        </div>
+    </section>
+
+    <main class="main-content" role="main">
+        <h2>Draft Details</h2>
+        <form id="draft-form" aria-label="Draft details">
+            <div class="form-group">
+                <label for="company">Company name</label>
+                <input id="company" name="company" type="text" placeholder="Acme Corp" />
+            </div>
+            <div class="form-group">
+                <label for="scope">Scope of engagement</label>
+                <textarea id="scope" name="scope" rows="4" placeholder="Describe the engagement"></textarea>
+            </div>
+            <button class="btn-submit" type="submit">Save Draft</button>
+        </form>
+    </main>
+
+    <!-- Chat widget -->
+    <div class="chat-widget" aria-live="polite">
+        <div id="chat-window" class="chat-collapsed" role="dialog" aria-label="Assistant chat window" aria-hidden="true">
+            <div class="chat-header">
+                <h3>Assistant</h3>
+                <div>
+                    <button class="chat-close" id="chat-minimize" title="Minimize chat" aria-label="Minimize chat">—</button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+                <!-- messages will be injected here -->
+            </div>
+
+            <div class="chat-input-wrap">
+                <input id="chat-input" class="chat-input" type="text" placeholder="Ask for drafting help, e.g. 'Add arbitration clause'" aria-label="Type a message" />
+                <button id="chat-send" class="btn-send" aria-label="Send message">Send</button>
+            </div>
+        </div>
+
+        <button class="chat-toggle" id="chat-toggle" aria-expanded="false" aria-controls="chat-window" title="Open assistant">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="sr-only" style="position:absolute;left:-9999px">Chat</span>
+            Assistant
+        </button>
+    </div>
+
+    <script src="js/chat.js"></script>
+</body>
+</html>
